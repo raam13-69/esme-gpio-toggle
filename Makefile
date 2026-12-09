@@ -1,5 +1,3 @@
-
-CC = gcc
 CFLAGS += $(shell pkg-config --cflags libgpiod)
 LDLIBS += $(shell pkg-config --libs libgpiod)
 
@@ -9,7 +7,7 @@ INSTALL_DIR ?= .install
 all: $(TARGET)
 
 $(TARGET): esme-gpio-toggle.c
-	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
 
 clean:
 	rm -f $(TARGET).o $(TARGET)
