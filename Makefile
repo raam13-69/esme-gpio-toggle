@@ -1,20 +1,22 @@
 
+CC = gcc
 CFLAGS += $(shell pkg-config --cflags libgpiod)
-LDLIBS  += $(shell pkg-config --libs libgpiod)
-
-INSTALL_DIR ?= ./.install
+LDLIBS += $(shell pkg-config --libs libgpiod)
 
 TARGET = esme-gpio-toggle
-OBJECTS = esme-gpio-toggle.o
-
-.PHONY: all install clean
+INSTALL_DIR ?= .install
 
 all: $(TARGET)
 
-$(TARGET): $(OBJECTS)
+$(TARGET): esme-gpio-toggle.c
+	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
+
+clean:
+	rm -f $(TARGET).o $(TARGET)
 
 install: $(TARGET)
 	install -D -m 0755 $(TARGET) $(INSTALL_DIR)/usr/bin/$(TARGET)
+	install -D -m 0755 esme-gpio26-toggle $(INSTALL_DIR)/etc/init.d/esme-gpio26-toggle
 
-clean:
-	rm -f $(OBJECTS) $(TARGET)
+.PHONY: all clean install
+
